@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Clients</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=dashboard" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="style-responsive.css">
+    <style>
+        .modal{
+            width:400px;
+            height:400px;
+            position:fixed;
+            background-color:blue;
+            left:50%;
+            bottom:50%;
+            transform:translate(-50%,50%);
+            display: none;
+            
+        }
+        .modal .left-modal{
+           background-color: white;
+           width: 100px;
+           display: flex;
+           flex-direction: column;
+           gap:20px;
+           align-items: center;
+        }
+    
+           .modal .right-modal{
+               margin-top: 85px;
+             
+        }
+             .modal .right-modal .container {
+                display:flex;
+                flex-direction:row;
+              position:fixed;
+              bottom:80%;
+             height:50px;
+             width:300px;
+            }
+             .fermer{
+                margin-bottom:200px;
+                height:25px;
+                width: 30px;
+                border-radius: 10px;
+                background-color: white;
+
+             }
+        .modal .right-modal h1{
+            color:var(--cyan);
+        }
+        
+        .modal .right-modal input{
+            border-color: gray;
+        }
+    
+        .right-modal form{
+              display: flex;
+               flex-direction: column;
+               gap:10px;
+        }
+        .right-modal form input[type="submit"]{
+            width:80px;
+            background-color: rgb(28, 145, 255);
+        }
+         .right-modal form input[type="submit"]:hover{
+              background-color: rgb(28, 255, 62);
+         }
+        .modal .left-modal .img-box{
+              height:60px;
+              border-radius: 50px;
+
+        }
+    </style>
+</head>
+<body onload="readall();">
+    <div class="dashboard-container">
+        <div class="main-sidebar">
+            <div class="aside-header">
+                <div class="brand">
+                <img src="logo.png" alt="">
+                <h3>Coding Pro</h3>
+                </div>
+                <div class="close" id="closeSidebar">
+                       <span class="material-symbols-sharp">
+                        close
+                        </span>
+                </div>
+            </div>
+            <div class="sidebar">
+                <ul class="list-items">
+                    <li class="item">
+                            <a href="index.html">
+                          <span class="material-symbols-sharp">
+                        dashboard_2
+                        </span>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                     <li class="item">
+                            <a href="commande.html">
+                         <span class="material-symbols-sharp">
+                                keyboard_command_key
+                            </span>
+                            <span>Commandes</span>
+                        </a>
+                    </li>
+                     <li class="item">
+                            <a href="#">
+                          <span class="material-symbols-sharp">
+                           person
+                        </span>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                     <li class="item">
+                            <a href="message1.html" class="active">
+                          <span class="material-symbols-sharp">
+                           Message
+                        </span>
+                            <span>Message <div id="counter"></div></span>
+                        </a>
+                    </li>
+                     <li class="item">
+                            <a href="produit.html">
+                          <span class="material-symbols-sharp">
+                          inventory 
+                        </span>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                     <li class="item">
+                            <a href="formulaire.html">
+                          <span class="material-symbols-sharp">
+                         logout
+                        </span>
+                            <span>Deconnexion</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="main-container">
+            <h1 class="main-title">Dashboard</h1>
+            <!---card-->
+            <!--Recent orders-->
+            <section class="recent-orders">
+                <div class="ro-title">
+                    <h2 class="recent-orders-title">Utilisateur</h2>
+                    <a href="#" class="Show all"> Tout afficher</a>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prenom</th>
+                                 <th>email</th>
+                                <th>Date</th>
+                                 <th>Options</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corptable">
+                        </tbody>
+                    </table>
+            </section>
+        </div>
+        <div class="extrabar">
+            <header class="header-right">
+                <button class="toggle-menu-btn" id="penSidebar">
+                    <span class="material-symbols-sharp">
+                        menu
+                    </span>
+                </button>
+                <div class="toggle-theme">
+                  <span class="material-symbols-sharp active">
+                    light_mode
+                </span>
+                    <span class="material-symbols-sharp">
+                        dark_mode
+                    </span>
+                </div>
+                <div class="profile">
+                    <div class="profile-info">
+                        <p>Salut , <strong>Coding</strong></p>
+                        <small>Admin</small>
+                    </div>
+                    <div class="profile-image">
+                        <img src="profile1.png" alt="" width="100%">
+                    </div>
+                </div>
+            </header>
+           <!-- <div class="recent-updates">
+                <h2>Utilisateurs identifiant</h2>
+                <div class="updates-container">
+                    
+                </div>
+            </div>-->
+            <div class="analytics">
+                <button class="new-product" id="ajoututilisateur">
+                    <span class="material-symbols-sharp">
+                        add
+                    </span>
+                        <h3>Nouveau Utilisateur</h3>
+                </button>
+            </div>
+        </div>
+
+    </div>
+   <script src="script.js"></script> 
+ <div class="modal" id="modal">
+       <div class="left-modal">
+        <img src="./profile1.png" alt="" class="img-box" widht="100%">
+        <h3>users</h3>
+       </div>
+       <div class="right-modal">
+           <form action="" id="formulaire">
+            
+              <div class="container">
+             <h1>Inscription</h1>
+          </div>
+            <input type="text" name="" id="nom" placeholder="      Nom">
+            <i id ="nomerror"></i>
+            <input type="text" id="prenom" placeholder="        Prenom">
+            <i id ="prenomerror"></i>
+            <input type="text" name="" id="email" placeholder="      email" minlength="9">
+            <i id="emailerror"></i>
+            <input type="password" name="" id="motdepasse" placeholder="      motdepasse" minlength="10">
+            <i id="passerror"></i>
+            <input type="submit" value="Envoyer" >
+             <button class="fermer" id="fermer" type="button"><span class="material-symbols-sharp">close</span></button>
+            </form>
+       </div>
+   </div>
+   <script>
+     let boutton=document.getElementById("ajoututilisateur");
+     let formu=document.getElementById("modal");
+     let fermformu=document.getElementById("fermer");
+     let form=document.getElementById("formulaire");
+     let nom=document.getElementById("nom");
+     let prenom=document.getElementById("prenom");
+     let email=document.getElementById("email");
+     let corp=document.getElementById("corptable");
+     let message1=document.getElementById("nomerror");
+     let message2=document.getElementById("prenomerror");
+     let messsage3=document.getElementById("emailerror");
+     let message4=document.getElementById("passerror");
+     let nvbru=0,temp;
+     let datecreation;
+     let nombreUserspage;
+     let message;
+     let userinfo=document.querySelectorAll(".updates-container");
+     let lemessage=localStorage.getItem("message");
+          console.log("message ", lemessage);
+          if(!lemessage){
+                    counter.textContent=0;
+                    counter.style.height="20px";
+                    counter.style.width="20px";
+                    counter.style.paddingLeft="5px";
+                    counter.style.backgroundColor="var(--fuscha)";
+            }
+              else{
+                   counter.textContent=lemessage;
+                    counter.style.height="20px";
+                    counter.style.width="20px";
+                    counter.style.paddingLeft="5px";
+                    counter.style.backgroundColor="var(--fuscha)";
+                 }
+     function creation(e){
+        e.preventDefault();
+        if(!nom.value ){
+             message1.innerHTML="<i style='color:red;'>Champ Vide</i>";     
+        }
+        if(!prenom.value){
+            message2.innerHTML="<i style='color:red;'>Champ Vide</i>";     
+        }
+        if(!email.value){
+                message3.innerHTML="<i style='color:red;'>Champ Vide</i>";     
+        }
+        if(!motdepasse.value){
+                    message4.innerHTML="<i style='color:red;'>Champ Vide</i>";     
+        }
+           if(nom.value && prenom.value && email.value && motdepasse.value){
+                datecreation=new Date();
+               corp.innerHTML+=`  <tr>
+                            <td>${nom.value}</td>
+                            <td>${prenom.value}</td>
+                            <td class="text-fuscha">${email.value}</td>
+                            <td>${datecreation}</td>
+                            <td style='display:flex; gap:5px'>
+                                 <button  style='background-color:var(--text-color-primary);'class="edit-delete">edit</button>
+                                  <button style='background-color:var(--text-color-third);' class="btn-delete">delete</button>
+                            </td>
+                            </tr>`;
+                             attachEvents();
+                             edit();
+                    temp=localStorage.getItem("anciennbru");
+                    if(!temp)
+                    {
+                        localStorage.setItem("anciennbru",0);
+                        localStorage.setItem("nvbru",1);
+                        localStorage.setItem("message",1);
+                        localStorage.setItem("nombreUtilisateursvisitants",1);
+        
+                    }
+                    else{
+                        nvbru=localStorage.getItem("nvbru");
+                        message=parseInt(localStorage.getItem("message"))+1;
+                        localStorage.setItem("message",message);
+                        nombreUserspage=localStorage.getItem("nombreUtilisateursvisitants");
+                        nombreUserspage=parseInt(nombreUserspage);
+                        nombreUserspage=nombreUserspage+1;
+                        console.log("nouveau nombre utilisateurs : ",nombreUserspage)
+                        localStorage.setItem("nombreUtilisateursvisitants",nombreUserspage);
+                        nvbru=parseInt(nvbru);
+                        localStorage.setItem("anciennbru",nvbru);
+                        localStorage.setItem("nvbru",nvbru+1);
+                    }
+                    Swal.fire({
+  title: "Inscription",
+  text: "Inscription établie",
+  icon: "success"
+});
+
+                
+   };
+            let data;
+            data=JSON.parse(localStorage.getItem("donneeutilisateur"));
+            if(!data){
+                data=[];
+            }
+             data.push(
+                    {
+                        nom:nom.value,
+                        prenom:prenom.value,
+                        email:email.value,
+                        date:datecreation
+                    }
+                );
+                localStorage.setItem("donneeutilisateur",JSON.stringify(data));
+               form.reset();
+     }
+       function mettreAjourU(nomOriginal) {
+    console.log("mise a jour en cours pour:", nomOriginal);
+    
+    // 1. Récupérer les NOUVELLES valeurs du formulaire
+    let nouveauNom = document.getElementById("nom").value;
+    let nouveauPrenom = document.getElementById("prenom").value;
+    let nouveauEmail = document.getElementById("email").value;
+    
+    console.log("Nouvelles valeurs:", nouveauNom, nouveauPrenom, nouveauEmail);
+    
+    // 2. Récupérer les données depuis localStorage
+    let data = JSON.parse(localStorage.getItem("donneeutilisateur"));
+    
+    if(data) {
+        console.log("Données avant modification:", data);
+        
+        // 3. Trouver et mettre à jour l'utilisateur
+        data = data.map(function(element) {
+            if(element["nom"] === nomOriginal) {
+                console.log("Utilisateur trouvé:", element);
+                return {
+                    nom: nouveauNom,
+                    prenom: nouveauPrenom,
+                    email: nouveauEmail,
+                    date: element.date // Garder la date originale
+                };
+            }
+            return element;
+        });
+        
+        console.log("Données après modification:", data);
+        
+        // 4. Sauvegarder dans localStorage
+        localStorage.setItem("donneeutilisateur", JSON.stringify(data));
+        console.log("localStorage mis à jour");
+        
+        return true;
+    }
+    return false;
+}
+     function suppressionUtilisateur(nom){
+           let data=JSON.parse(localStorage.getItem("donneeutilisateur"));
+           let nvbru;
+           console.log(data);
+           console.log("nom : "+nom);
+           if(data){
+                   /*data.forEach(function(element){
+                       console.log( "element : ",element["nom"]);
+                       if(element["nom"]==nom){
+                         console.log("ancien tableau utilisateur: ",data);
+                         data.splice(element["nom"]);
+                        console.log("nouveau tableau utilisateur: ",data);
+                        nvbru=localStorage.getItem("nvbru");
+                        nvbru=parseInt(nvbru);
+                        if(nvbru==1){
+                               localStorage.setItem("anciennbru",0);
+                               localStorage.setItem("nvbru",0);
+                        }
+                        else{
+                                 localStorage.setItem("anciennbru",nvbru);
+                                  localStorage.setItem("nvbru",nvbru-1);
+                        }
+                       }
+                   }
+                  
+                );*/
+                console.log("ancien tableau utilisateur: ",data);
+                data=data.filter(element=> element["nom"]!==nom);
+                console.log("nouveau tableau utilisateur: ",data);
+                nvbru=localStorage.getItem("nvbru");
+                nvbru=parseInt(nvbru);
+                        if(nvbru==1){
+                               localStorage.setItem("anciennbru",0);
+                               localStorage.setItem("nvbru",0);
+                        }
+                        else{
+                                 localStorage.setItem("anciennbru",nvbru-1);
+                                 localStorage.setItem("nvbru",nvbru-1);
+                        }
+
+
+           }
+               if(data){
+                        localStorage.setItem("donneeutilisateur",JSON.stringify(data));
+                 }
+                else {
+                    localStorage.removeItem("donneeutilisateur");
+                    console.log("suppression réussie");
+                }
+     }
+
+function attachEvents(){
+    let deleteButtons = document.querySelectorAll(".btn-delete");
+    let temp,lignemake;
+    console.log("Boutons après ajout:", deleteButtons.length);
+    
+    for(let i = 0; i < deleteButtons.length; i++){
+        deleteButtons[i].onclick = function(){
+                                Swal.fire({
+                    title: "",
+                text: "Suppression réussi",
+                icon: "success"
+                    });
+            temp=deleteButtons[i].closest("tr");
+            let enfant=temp.children[0];
+            console.log("enfant : "+enfant.textContent);
+            suppressionUtilisateur(enfant.textContent);
+            console.log("Ligne :"+temp);
+            temp.remove();
+            
+        };
+
+        console.log("element parent :"+deleteButtons[i]);
+    }
+}
+function edit(){
+    let editButtons = document.querySelectorAll(".edit-delete");
+    let temp;
+    
+    for(let i = 0; i < editButtons.length; i++){
+        editButtons[i].onclick = function(){
+            console.log("Modification en cours");
+            
+            // 1. Récupérer la ligne à éditer
+            temp = this.closest("tr");
+            console.log("ligne a éditer:", temp);
+            
+            // 2. Récupérer les données actuelles de la ligne
+            let nomActuel = temp.children[0].textContent;
+            let prenomActuel = temp.children[1].textContent;
+            let emailActuel = temp.children[2].textContent;
+            
+            console.log("Données actuelles:", nomActuel, prenomActuel, emailActuel);
+            
+            // 3. Pré-remplir le formulaire avec les données actuelles
+            document.getElementById("nom").value = nomActuel;
+            document.getElementById("prenom").value = prenomActuel;
+            document.getElementById("email").value = emailActuel;
+            
+            // 4. Afficher le formulaire
+            formu.style.display = "flex";
+            formu.style.gap = "60px";
+            
+            // 5. Stocker le nom original pour la mise à jour
+            let nomOriginal = nomActuel;
+            
+            // 6. Supprimer l'ancien événement et en créer un nouveau pour l'édition
+            form.removeEventListener('submit', creation);
+            
+            form.addEventListener('submit', function soumissionEdition(e) {
+                e.preventDefault();
+                
+                console.log("Soumission du formulaire d'édition");
+                
+                // Vérifier que les champs sont remplis
+                if(nom.value && prenom.value && email.value) {
+                    console.log("Tentative de mise à jour pour:", nomOriginal);
+                    
+                    // Mettre à jour localStorage
+                    if(mettreAjourU(nomOriginal)) {
+                        console.log("Mise à jour réussie");
+                        
+                        // Mettre à jour l'affichage de la ligne
+                        temp.children[0].textContent = nom.value;
+                        temp.children[1].textContent = prenom.value;
+                        temp.children[2].textContent = email.value;
+                        
+                        // Afficher un message de succès
+                            Swal.fire({
+                    title: "",
+                text: "Modification réussi",
+                icon: "success"
+                    });
+                        
+                        // Cacher le formulaire et le réinitialiser
+                        formu.style.display = "none";
+                        form.reset();
+                        
+                        // Restaurer l'événement original pour les ajouts
+                        form.removeEventListener('submit', soumissionEdition);
+                        form.addEventListener('submit', creation);
+                    }
+                }
+            }, { once: false });
+        };
+    }
+}
+     function readall(){
+          let donnee=JSON.parse(localStorage.getItem("donneeutilisateur"));
+          console.log(donnee);
+          let data;
+          if(donnee){
+            donnee.forEach(function(data){
+                       corp.innerHTML+=`  <tr>
+                            <td>${data["nom"]}</td>
+                            <td>${data["prenom"]}</td>
+                            <td class="text-fuscha">${data["email"]}</td>
+                             <td>${data["date"]}</td>
+                            <td style='display:flex; gap:5px'>
+                                 <button   style='background-color:var(--text-color-primary);'class="edit-delete">edit</button>
+                                  <button  style='background-color:var(--text-color-third);' class="btn-delete">delete</button>
+                            </td>
+                            </tr>`;
+                 attachEvents();
+                 edit();
+            });
+          }
+          console.log("bon chargement");
+     }
+
+     boutton.addEventListener('click',function(){
+               formu.style.display=" flex";
+               formu.style.gap="60px";
+     });
+     fermformu.addEventListener('click',function(){
+                 formu.style.display="none"; 
+     });
+     form.addEventListener('submit',creation);
+   </script>
+</body>
+</html>
+
+
+               

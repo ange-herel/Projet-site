@@ -1,0 +1,65 @@
+
+        .modal{
+            width:400px;
+            height:400px;
+            position:fixed;
+            background-color:blue;
+            left:50%;
+            bottom:50%;
+            transform:translate(-50%,50%);
+            display: none;
+            
+        }
+        .modal .left-modal{
+           background-color: white;
+           width: 100px;
+           display: flex;
+           flex-direction: column;
+           gap:20px;
+           align-items: center;
+        }
+    
+           .modal .right-modal{
+               margin-top: 85px;
+             
+        }
+             .modal .right-modal .container {
+                display:flex;
+                flex-direction:row;
+              position:fixed;
+              bottom:80%;
+             height:50px;
+             width:300px;
+            }
+             .fermer{
+                margin-bottom:200px;
+                height:25px;
+                width: 30px;
+                border-radius: 10px;
+                background-color: white;
+
+             }
+        .modal .right-modal h1{
+            color:var(--cyan);
+        }
+    
+        .modal .right-modal input{
+            border-color: gray;
+        }
+        .right-modal form{
+              display: flex;
+               flex-direction: column;
+               gap:10px;
+        }
+        .right-modal form input[type="submit"]{
+            width:80px;
+            background-color: rgb(28, 145, 255);
+        }
+         .right-modal form input[type="submit"]:hover{
+              background-color: rgb(28, 255, 62);
+         }
+        .modal .left-modal .img-box{
+              height:60px;
+              border-radius: 50px;
+
+        }
